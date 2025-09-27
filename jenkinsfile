@@ -1,0 +1,21 @@
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+    stage('Unit Test') {
+      steps {
+        sh 'python -m pytest -q'
+      }
+    }
+    stage('Build Docker') {
+      steps {
+        sh 'docker build -t demo-ci-cd:${GIT_COMMIT.take(7)} .'
+      }
+    }
+  }
+}
+
